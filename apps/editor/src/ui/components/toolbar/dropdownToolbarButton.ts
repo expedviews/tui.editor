@@ -74,6 +74,12 @@ class DropdownToolbarButtonComp extends Component<Props, State> {
     this.props.showTooltip(this.refs.el);
   };
 
+  private openDropdown = () => {
+    // hide the tooltip so it does not overlay the opened dropdown
+    this.props.hideTooltip();
+    this.setState({ showDropdown: true });
+  };
+
   render() {
     const { showDropdown, dropdownPos } = this.state;
     const { disabled, item, items, hideTooltip } = this.props;
@@ -87,7 +93,7 @@ class DropdownToolbarButtonComp extends Component<Props, State> {
           ref=${(el: HTMLElement) => (this.refs.el = el)}
           type="button"
           class=${item.className}
-          onClick=${() => this.setState({ showDropdown: true })}
+          onClick=${this.openDropdown}
           onMouseover=${this.showTooltip}
           onMouseout=${hideTooltip}
           disabled=${disabled}
