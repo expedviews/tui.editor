@@ -54,8 +54,11 @@ export class ToolbarButtonComp extends Component<Props> {
   };
 
   private execCommand = () => {
-    const { item, execCommand, setPopupInfo, getBound, eventEmitter } = this.props;
+    const { item, execCommand, setPopupInfo, getBound, hideTooltip, eventEmitter } = this.props;
     const { command, name, popup } = item;
+
+    // hide the tooltip so it does not overlay the popup opened by this button
+    hideTooltip();
 
     if (command) {
       execCommand(command);
