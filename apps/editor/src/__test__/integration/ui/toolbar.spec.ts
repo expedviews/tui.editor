@@ -99,6 +99,18 @@ describe('Default toolbar', () => {
     expect(tooltip).toHaveClass(cls('tooltip'));
   });
 
+  it('should hide tooltip when clicking toolbar button', () => {
+    fireMouseoverEvent(screen.getByLabelText('Headings'));
+
+    const tooltip = screen.getByText('Headings').parentElement;
+
+    expect(tooltip).toHaveStyle({ display: 'block' });
+
+    screen.getByLabelText('Headings').click();
+
+    expect(tooltip).toHaveStyle({ display: 'none' });
+  });
+
   describe('scroll sync button', () => {
     it('should toggle active state when clicking scroll sync button', () => {
       const scrollSyncSwitch = getElement('.scroll-sync');
